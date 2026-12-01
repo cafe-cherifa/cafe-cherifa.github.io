@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Chérifa Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a café menu read at the table on a phone
+   IDEA the printed Café Chérifa menu, as a scrolling card stack
+   PICTURE photo tiles of the five sections on Moroccan line patterns
+   COLOUR coffee brown and cream, gold for prices; follows the phone's light or dark setting
+   TYPE Libre Baskerville italic titles + Cairo for items and Arabic
+   LAYOUT header, photo tiles, sticky section bar, cards (2 columns on wide screens) */
+:root{color-scheme:light;
+--bg:#f5ede2;--card:#fffaf3;--ink:#2b1d12;--ing:#5f4a38;--mut:#7b6552;--gold:#94580f;--gold2:#b97a2a;
+--line:rgba(90,55,20,.16);--dot:rgba(90,55,20,.32);--rule:rgba(185,122,42,.45);
+--sp-bg:#2a1c11;--sp-ink:#f7ede2;--sp-ing:#cbb9a6;--sp-gold:#f5cf8e;--sp-mut:#bba894;--sp-dot:rgba(255,226,190,.32);--sp-bd:rgba(229,173,95,.6);
+--shadow:0 1px 2px rgba(90,55,20,.05),0 6px 20px rgba(90,55,20,.06);
+--p-beans:url(img/beans-l.svg);--p-leaves:url(img/leaves-l.svg);--p-zel:url(img/zellige-l.svg);--p-citrus:url(img/citrus-l.svg);--p-arches:url(img/arches-l.svg);--p-lat:url(img/lattice-l.svg);--p-sp:url(img/zellige-gold.svg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#140f0b;--card:#211812;--ink:#f7ede2;--ing:#cbb9a6;--mut:#bba894;--gold:#f5cf8e;--gold2:#e5ad5f;
+--line:rgba(255,226,190,.14);--dot:rgba(255,226,190,.28);--rule:rgba(229,173,95,.35);
+--sp-bg:#e9b467;--sp-ink:#24170d;--sp-ing:#3d2a17;--sp-gold:#24170d;--sp-mut:#5a3d22;--sp-dot:rgba(36,23,13,.38);--sp-bd:#f5cf8e;--shadow:none;
+--p-beans:url(img/beans.svg);--p-leaves:url(img/leaves.svg);--p-zel:url(img/zellige.svg);--p-citrus:url(img/citrus.svg);--p-arches:url(img/arches.svg);--p-lat:url(img/lattice.svg);--p-sp:url(img/star-l.svg)}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#140f0b;--card:#211812;--ink:#f7ede2;--ing:#cbb9a6;--mut:#bba894;--gold:#f5cf8e;--gold2:#e5ad5f;
+--line:rgba(255,226,190,.14);--dot:rgba(255,226,190,.28);--rule:rgba(229,173,95,.35);
+--sp-bg:#e9b467;--sp-ink:#24170d;--sp-ing:#3d2a17;--sp-gold:#24170d;--sp-mut:#5a3d22;--sp-dot:rgba(36,23,13,.38);--sp-bd:#f5cf8e;--shadow:none;
+--p-beans:url(img/beans.svg);--p-leaves:url(img/leaves.svg);--p-zel:url(img/zellige.svg);--p-citrus:url(img/citrus.svg);--p-arches:url(img/arches.svg);--p-lat:url(img/lattice.svg);--p-sp:url(img/star-l.svg)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Cairo','Segoe UI',Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+.lat{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400}
+.ar{font-family:'Cairo',sans-serif}
+.top{display:flex;align-items:center;gap:14px;padding-top:clamp(20px,4vw,40px)}
+.top h1{margin:0;font-size:clamp(52px,11vw,88px);line-height:1;color:var(--gold);letter-spacing:-.02em}
+.brand{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:right}
+.brand b{display:block;font-size:clamp(20px,4.6vw,30px);font-weight:800;line-height:1.2}
+.brand span{display:block;font-size:clamp(14px,3vw,19px);color:var(--gold2)}
+.brand svg{width:clamp(48px,10vw,72px);height:auto;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(18px,3vw,30px)}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:12px 14px;border-radius:16px;text-decoration:none;background:var(--card) var(--pat);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile:focus-visible,.bar a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.tile img{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:auto;max-width:86%;height:84px;object-fit:contain}
+.tile b{font-size:15px;font-weight:800;line-height:1.25}
+.tile small{font-size:13px;font-weight:700;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+.bar .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.bar a{flex:none;text-decoration:none;font-size:15px;font-weight:700;color:var(--mut);padding:8px 14px;border-radius:99px;border:1px solid transparent;min-height:40px}
+.bar a[aria-current=true]{color:var(--gold);border-color:var(--rule);background:var(--card)}
+.head{display:flex;align-items:center;gap:16px;margin:clamp(30px,5vw,48px) 0 clamp(26px,4vw,40px)}
+.head::before,.head::after{content:'';flex:1;height:1.5px;background:var(--rule)}
+.head h2{margin:0;font-size:clamp(32px,7vw,56px);line-height:1.1;color:var(--gold);text-align:center;text-wrap:balance}
+.head .ar{font-size:clamp(28px,6vw,46px);font-weight:800;line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
+.sec{position:relative;padding:20px 22px 14px;border-radius:16px;background:var(--card) var(--pat);border:1px solid var(--line);box-shadow:var(--shadow);scroll-margin-top:96px}
+.sec>img{position:absolute;top:-26px;right:-6px;height:96px;width:auto}
+.sec h3{margin:0;font-size:25px;font-weight:800;line-height:1.2;padding-right:120px}
+.sec .ar{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--mut);text-align:left}
+ul{list-style:none;margin:0;padding:0}
+.items li{display:flex;align-items:baseline;gap:8px;padding:7px 0}
+.nm{font-size:17px;font-weight:700}
+.nm small,.pr small{font-size:13px;font-weight:600;color:var(--mut);margin-left:4px}
+.items i{flex:1;min-width:18px;border-bottom:1.5px dotted var(--dot)}
+.pr{font-size:18px;font-weight:800;color:var(--gold);white-space:nowrap}
+.pic{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;padding:18px 22px;border-radius:16px;background:var(--card) var(--p-arches);border:1px solid var(--line);box-shadow:var(--shadow)}
+.pic img{height:auto}
+.pic img:first-child{width:min(70%,680px)}
+.pic img+img{width:min(24%,210px)}
+.forms{display:grid;gap:14px;margin-top:20px}
+.f{padding:18px 24px 16px;border-radius:16px;background:var(--card) var(--p-lat);border:1px solid var(--line);box-shadow:var(--shadow)}
+.f .t{display:flex;align-items:baseline;gap:12px}
+.f h3{margin:0;font-size:clamp(23px,5vw,30px);font-weight:800;line-height:1.2}
+.f .t i{flex:1;min-width:14px;border-bottom:1.5px dotted var(--dot)}
+.f .pr{font-size:clamp(24px,5vw,30px)}
+.f ul{columns:4;column-gap:14px;margin-top:10px;font-size:16px;line-height:1.75;color:var(--ing)}
+.f li{break-inside:avoid;position:relative;padding-left:17px}
+.f li::before{content:'';display:inline-block;width:6px;height:6px;background:var(--gold2);transform:rotate(45deg);position:absolute;left:1px;top:.72em}
+.f li.d{color:var(--ink);font-weight:700}
+.f.sp{background:var(--sp-bg) var(--p-sp);border:1.5px solid var(--sp-bd);color:var(--sp-ink)}
+.f.sp .pr{color:var(--sp-gold)}.f.sp .pr small{color:var(--sp-mut)}.f.sp .t i{border-color:var(--sp-dot)}
+.f.sp ul{color:var(--sp-ing)}.f.sp li.d{color:var(--sp-ink)}.f.sp li::before{background:var(--sp-gold)}
+footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:48px;padding:26px 0 36px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+footer svg{width:40px;height:auto}
+footer .lat{color:var(--gold2);font-size:17px}
+@media (max-width:860px){.tiles{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:38%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.tile{scroll-snap-align:start}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.f ul{columns:2}.pic{flex-direction:column;gap:6px}.pic img:first-child{width:100%}.pic img+img{width:46%;margin-top:-8px}}
+@media (max-width:420px){.tiles{grid-auto-columns:44%}.tile{min-height:136px}.tile img{height:72px}.sec{padding:18px 16px 12px}.sec>img{height:80px}.sec h3{font-size:22px;padding-right:96px}.f{padding:16px 16px 14px}.nm{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+<h1 class="lat">Menu</h1>
+<div class="brand">
+<div><b lang="ar" dir="rtl">مقهى شريفة</b><span class="lat">Café Chérifa</span></div>
+<svg role="img" aria-label="Logo Café Chérifa" viewBox="0 0 48 48"><defs><linearGradient id="wBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a321d"/><stop offset="1" stop-color="#1a110b"/></linearGradient><linearGradient id="wGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dca6"/><stop offset=".5" stop-color="#e5ad5f"/><stop offset="1" stop-color="#b9813c"/></linearGradient></defs><polygon points="3.7,15.6 15.6,3.7 32.4,3.7 44.3,15.6 44.3,32.4 32.4,44.3 15.6,44.3 3.7,32.4" fill="url(#wBg)" stroke="url(#wGold)" stroke-width="2" stroke-linejoin="round"/><polygon points="7.4,17.1 17.1,7.4 30.9,7.4 40.6,17.1 40.6,30.9 30.9,40.6 17.1,40.6 7.4,30.9" fill="none" stroke="#e5ad5f" stroke-opacity=".35" stroke-width=".8" stroke-linejoin="round"/><g transform="translate(11.35 11.4) scale(1.1)" fill="none" stroke="#f5cf8e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></g></svg>
+</div>
+</header>
+
+<nav class="wrap tiles" aria-label="Sections du menu">
+<a class="tile" href="#chaud" style="--pat:var(--p-beans)"><img src="img/coffee.webp" alt="" width="420" height="364"><b>Boissons chaudes</b><small lang="ar" dir="rtl" class="ar">المشروبات السخونة</small></a>
+<a class="tile" href="#the" style="--pat:var(--p-leaves)"><img src="img/tea.webp" alt="" width="600" height="332"><b>Thés &amp; Infusions</b><small lang="ar" dir="rtl" class="ar">أتاي و الأعشاب</small></a>
+<a class="tile" href="#harira" style="--pat:var(--p-zel)"><img src="img/harira.webp" alt="" width="420" height="362"><b>Harira &amp; Boissons</b><small lang="ar" dir="rtl" class="ar">الحريرة و المشروبات</small></a>
+<a class="tile" href="#jus" style="--pat:var(--p-citrus)"><img src="img/juices.webp" alt="" width="600" height="316"><b>Jus frais</b><small lang="ar" dir="rtl" class="ar">العصير</small></a>
+<a class="tile" href="#ftour" style="--pat:var(--p-lat)"><img src="img/breakfast.webp" alt="" width="1100" height="510"><b>Petit-Déjeuner</b><small lang="ar" dir="rtl" class="ar">الفطور</small></a>
+</nav>
+
+<div class="bar"><nav class="wrap" aria-label="Aller à une section">
+<a href="#chaud">Cafés</a><a href="#the">Thés</a><a href="#harira">Harira</a><a href="#jus">Jus</a><a href="#ftour">Petit-Déjeuner</a>
+</nav></div>
+
+<main class="wrap">
+<div class="head"><h2 class="lat">Boissons &amp; Harira</h2></div>
+<div class="grid">
+
+<section class="sec" id="chaud" style="--pat:var(--p-beans)">
+<img src="img/coffee.webp" alt="Tasse de café" width="420" height="364">
+<h3>Boissons chaudes</h3><p class="ar" lang="ar" dir="rtl">المشروبات السخونة</p>
+<ul class="items">
+<li><span class="nm">Café Normal<small>+ eau minérale</small></span><i></i><span class="pr">11<small>DH</small></span></li>
+<li><span class="nm">Café Crème<small>+ eau minérale</small></span><i></i><span class="pr">11<small>DH</small></span></li>
+<li><span class="nm">Café Américain<small>+ eau minérale</small></span><i></i><span class="pr">11<small>DH</small></span></li>
+<li><span class="nm">Nespresso<small>+ eau minérale</small></span><i></i><span class="pr">12<small>DH</small></span></li>
+<li><span class="nm">Chocolat Chaud<small>+ eau minérale</small></span><i></i><span class="pr">12<small>DH</small></span></li>
+<li><span class="nm">Café Serré</span><i></i><span class="pr">13<small>DH</small></span></li>
+<li><span class="nm">Lait au Sirop</span><i></i><span class="pr">10<small>DH</small></span></li>
+<li><span class="nm">Lait Chaud<small>+ eau minérale</small></span><i></i><span class="pr">10<small>DH</small></span></li>
+</ul>
+</section>
+
+<section class="sec" id="the" style="--pat:var(--p-leaves)">
+<img src="img/tea.webp" alt="Plateau de thé marocain" width="600" height="332" style="height:84px;top:-22px">
+<h3>Thés &amp; Infusions</h3><p class="ar" lang="ar" dir="rtl">أتاي و الأعشاب</p>
+<ul class="items">
+<li><span class="nm">Kantoui</span><i></i><span class="pr">12<small>DH</small></span></li>
+<li><span class="nm">Thé à la Menthe</span><i></i><span class="pr">11<small>DH</small></span></li>
+<li><span class="nm">Thé Noir</span><i></i><span class="pr">11<small>DH</small></span></li>
+<li><span class="nm">Thé Moyenne</span><i></i><span class="pr">14<small>DH</small></span></li>
+<li><span class="nm">Verveine</span><i></i><span class="pr">11<small>DH</small></span></li>
+<li><span class="nm">Lait à la Verveine<small>+ eau minérale</small></span><i></i><span class="pr">12<small>DH</small></span></li>
+</ul>
+</section>
+
+<section class="sec" id="harira" style="--pat:var(--p-zel)">
+<img src="img/harira.webp" alt="Bol de harira" width="420" height="362">
+<h3>Harira &amp; Boissons</h3><p class="ar" lang="ar" dir="rtl">الحريرة و المشروبات</p>
+<ul class="items">
+<li><span class="nm">Harira Simple</span><i></i><span class="pr">7<small>DH</small></span></li>
+<li><span class="nm">Harira Complet</span><i></i><span class="pr">15<small>DH</small></span></li>
+<li><span class="nm">Eau Minérale<small>33 cl</small></span><i></i><span class="pr">3<small>DH</small></span></li>
+<li><span class="nm">Eau Minérale<small>50 cl</small></span><i></i><span class="pr">9<small>DH</small></span></li>
+<li><span class="nm">Oulmès</span><i></i><span class="pr">11<small>DH</small></span></li>
+<li><span class="nm">Oulmès Mojito</span><i></i><span class="pr">13<small>DH</small></span></li>
+<li><span class="nm">Soda Canette</span><i></i><span class="pr">12<small>DH</small></span></li>
+</ul>
+</section>
+
+<section class="sec" id="jus" style="--pat:var(--p-citrus)">
+<img src="img/juices.webp" alt="Jus de fruits frais" width="600" height="316" style="height:88px;top:-30px">
+<h3>Jus frais</h3><p class="ar" lang="ar" dir="rtl">العصير</p>
+<ul class="items">
+<li><span class="nm">Jus de Citron</span><i></i><span class="pr">13<small>DH</small></span></li>
+<li><span class="nm">Jus d’Orange</span><i></i><span class="pr">16<small>DH</small></span></li>
+<li><span class="nm">Jus de Pomme</span><i></i><span class="pr">14<small>DH</small></span></li>
+<li><span class="nm">Jus de Banane</span><i></i><span class="pr">15<small>DH</small></span></li>
+<li><span class="nm">Jus d’Avocat</span><i></i><span class="pr">16<small>DH</small></span></li>
+<li><span class="nm">Jus de Fraise</span><i></i><span class="pr">16<small>DH</small></span></li>
+<li><span class="nm">Jus de Mangue</span><i></i><span class="pr">20<small>DH</small></span></li>
+<li><span class="nm">Jus d’Ananas</span><i></i><span class="pr">20<small>DH</small></span></li>
+<li><span class="nm">Jus Panaché</span><i></i><span class="pr">22<small>DH</small></span></li>
+</ul>
+</section>
+</div>
+
+<section id="ftour" style="scroll-margin-top:60px">
+<div class="head"><h2 class="lat">Petit-Déjeuner</h2><span class="ar" lang="ar" dir="rtl">الفطور</span></div>
+<div class="pic">
+<img src="img/breakfast.webp" alt="Plateau de petit-déjeuner marocain" width="1100" height="510">
+<img src="img/jben.webp" alt="Jben beldi sur feuilles de doum" width="460" height="403">
+</div>
+<div class="forms">
+<article class="f"><div class="t"><h3>Traditionnel</h3><i></i><span class="pr">28<small>DH</small></span></div>
+<ul><li>Belboula au choix</li><li>Rghifa</li><li>Harcha</li><li>Jban</li><li>Huile d’olive</li><li>Olive noire</li><li class="d">Thé ou café crème</li><li class="d">Jus d’orange</li></ul></article>
+<article class="f"><div class="t"><h3>Mini Petit-Déjeuner</h3><i></i><span class="pr">25<small>DH</small></span></div>
+<ul><li>Belboula au choix</li><li>Pain</li><li>Beurre</li><li>Confiture</li><li>Jban</li><li>Huile d’olive</li><li>Olive noire</li><li class="d">Thé ou café crème</li><li class="d">Jus d’orange</li></ul></article>
+<article class="f"><div class="t"><h3>Chamali</h3><i></i><span class="pr">28<small>DH</small></span></div>
+<ul><li>Belboula au choix</li><li>Omelette au fromage</li><li>Pain</li><li>Jban</li><li>Huile d’olive</li><li>Olive noire</li><li class="d">Thé ou café crème</li><li class="d">Jus d’orange</li></ul></article>
+<article class="f sp"><div class="t"><h3>Fassi</h3><i></i><span class="pr">30<small>DH</small></span></div>
+<ul><li>Belboula au choix</li><li>Tagine Khlii aux œufs</li><li>Pain</li><li>Jban</li><li>Huile d’olive</li><li>Olive noire</li><li class="d">Thé ou café crème</li><li class="d">Jus d’orange</li></ul></article>
+</div>
+</section>
+</main>
+
+<footer class="wrap">
+<svg aria-hidden="true" viewBox="0 0 48 48"><polygon points="3.7,15.6 15.6,3.7 32.4,3.7 44.3,15.6 44.3,32.4 32.4,44.3 15.6,44.3 3.7,32.4" fill="#2a1c11" stroke="#e5ad5f" stroke-width="2" stroke-linejoin="round"/><g transform="translate(11.35 11.4) scale(1.1)" fill="none" stroke="#f5cf8e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></g></svg>
+<span class="lat">Café Chérifa</span><span lang="ar" dir="rtl" class="ar">مقهى شريفة</span>
+</footer>
+
+<script>
+{
+  const nav=document.querySelector('.bar .wrap');
+  const links=[...nav.querySelectorAll('a')];
+  const ids=links.map(a=>a.getAttribute('href').slice(1));
+  const secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  const setActive=id=>{for(const a of links){const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-current',on?'true':'false');if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:Math.max(0,a.offsetLeft-nav.offsetLeft-16),behavior:'smooth'});}};
+  const spy=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(v.length)setActive(v[0].target.id);},{rootMargin:'-90px 0px -55% 0px'});
+  secs.forEach(s=>spy.observe(s));
+  setActive(ids[0]);
+}
+</script>
+</body>
+</html>
